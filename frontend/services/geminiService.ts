@@ -1,6 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || "" });
+const apiKey = process.env.API_KEY || process.env.GEMINI_API_KEY || import.meta.env?.VITE_GEMINI_API_KEY || "";
+const ai = new GoogleGenAI({ apiKey });
 
 export const getConsoleAdvice = async (userPrompt: string) => {
   try {
