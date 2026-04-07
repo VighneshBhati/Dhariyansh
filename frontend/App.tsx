@@ -1,5 +1,5 @@
-import React from "react";
-import { Routes, Route } from "react-router-dom";
+import React, { Suspense } from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import ChatBot from "./components/ChatBot";
@@ -7,7 +7,7 @@ import CartDrawer from "./src/components/CartDrawer";
 import { CartProvider } from "./src/context/CartContext";
 import { AuthProvider } from "./src/context/AuthContext";
 
-// Pages
+// Pages — eager loaded for instant render
 import Home from "./src/pages/Home";
 import Consoles from "./src/pages/Consoles";
 import Games from "./src/pages/Games";
@@ -27,7 +27,7 @@ import AdminSettings from "./src/pages/admin/AdminSettings";
 const MainLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <div className="min-h-screen flex flex-col bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-x-hidden">
     <Header />
-    {children}
+    <div className="flex-1">{children}</div>
     <Footer />
     <ChatBot />
     <CartDrawer />
@@ -39,10 +39,10 @@ const App: React.FC = () => {
     <AuthProvider>
       <CartProvider>
         <Routes>
-          {/* Auth pages — no header/footer */}
+          {/* Auth — standalone page */}
           <Route path="/auth" element={<AuthPage />} />
 
-          {/* Admin */}
+          {/* Admin — standalone layout */}
           <Route path="/admin/login" element={<LoginPage />} />
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<AdminDashboard />} />
@@ -51,19 +51,16 @@ const App: React.FC = () => {
             <Route path="settings" element={<AdminSettings />} />
           </Route>
 
-          {/* Main site */}
-          <Route path="*" element={
-            <MainLayout>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/consoles" element={<Consoles />} />
-                <Route path="/games" element={<Games />} />
-                <Route path="/accessories" element={<Accessories />} />
-                <Route path="/sell" element={<Sell />} />
-                <Route path="/profile" element={<ProfilePage />} />
-              </Routes>
-            </MainLayout>
-          } />
+          {/* Main public pages — all flat routes, no nested Routes */}
+          <Route path="/" element={<MainLayout><Home /></MainLayout>} />
+          <Route path="/consoles" element={<MainLayout><Consoles /></MainLayout>} />
+          <Route path="/games" element={<MainLayout><Games /></MainLayout>} />
+          <Route path="/accessories" element={<MainLayout><Accessories /></MainLayout>} />
+          <Route path="/sell" element={<MainLayout><Sell /></MainLayout>} />
+          <Route path="/profile" element={<MainLayout><ProfilePage /></MainLayout>} />
+
+          {/* Catch-all → home */}
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </CartProvider>
     </AuthProvider>

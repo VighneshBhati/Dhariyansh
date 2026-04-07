@@ -75,7 +75,10 @@ const ProfilePage: React.FC = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#0D0D0D] flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-[#B000FF]/20 border-t-[#B000FF] rounded-full animate-spin" />
+        <div className="text-center">
+          <div className="w-12 h-12 border-4 border-[#B000FF]/20 border-t-[#B000FF] rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-slate-500 text-sm">Loading your profile...</p>
+        </div>
       </div>
     );
   }
