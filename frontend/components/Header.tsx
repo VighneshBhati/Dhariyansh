@@ -1,10 +1,12 @@
 import React from "react";
 import { NAV_ITEMS } from "../components/constants";
-import { Search, ShoppingCart, User, LogOut } from "lucide-react";
+import { Search, ShoppingCart, User, LogOut, LayoutDashboard } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../src/context/CartContext";
 import { useAuth } from "../src/context/AuthContext";
 import { motion, AnimatePresence } from "framer-motion";
+
+const ADMIN_EMAIL = "mailtodrk005@gmail.com";
 
 const Header: React.FC = () => {
   const { count, setIsOpen } = useCart();
@@ -13,6 +15,7 @@ const Header: React.FC = () => {
 
   const displayName = user?.user_metadata?.full_name ?? user?.email?.split("@")[0] ?? "";
   const initials = displayName.split(" ").map((w: string) => w[0]).join("").toUpperCase().slice(0, 2) || "U";
+  const isAdmin = user?.email === ADMIN_EMAIL;
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-6 lg:px-20 py-4">
@@ -71,6 +74,15 @@ const Header: React.FC = () => {
             {/* User */}
             {user ? (
               <div className="flex items-center gap-2">
+                {isAdmin && (
+                  <Link to="/admin">
+                    <motion.button whileTap={{ scale: 0.95 }}
+                      className="hidden md:flex items-center gap-2 px-3 py-2 rounded-xl bg-[#B000FF]/15 hover:bg-[#B000FF]/25 text-[#B000FF] border border-[#B000FF]/30 text-xs font-black uppercase tracking-wider transition-all shadow-lg shadow-[#B000FF]/20">
+                      <LayoutDashboard className="w-3.5 h-3.5" />
+                      Admin
+                    </motion.button>
+                  </Link>
+                )}
                 <Link to="/profile">
                   <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
                     className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#B000FF] to-blue-600 flex items-center justify-center text-white text-xs font-black cursor-pointer shadow-lg shadow-[#B000FF]/30">

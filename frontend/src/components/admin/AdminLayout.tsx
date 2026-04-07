@@ -3,6 +3,8 @@ import { Outlet, Navigate, Link, NavLink, useLocation } from "react-router-dom";
 import { supabase } from "../../services/supabase";
 import type { User } from "@supabase/supabase-js";
 
+const ADMIN_EMAIL = "mailtodrk005@gmail.com";
+
 const AdminLayout: React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
@@ -29,8 +31,14 @@ const AdminLayout: React.FC = () => {
     );
   }
 
+  // Not logged in → go to admin login
   if (!user) {
     return <Navigate to="/admin/login" state={{ from: location }} replace />;
+  }
+
+  // Logged in but not admin → go home
+  if (user.email !== ADMIN_EMAIL) {
+    return <Navigate to="/" replace />;
   }
 
   const handleLogout = async () => {
