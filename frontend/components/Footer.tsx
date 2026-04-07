@@ -25,7 +25,18 @@ const Footer: React.FC = () => {
       <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-2 text-primary">
-            <img src="/logo.png" alt="ReGeno Logo" className="h-14 w-auto object-contain" />
+            <img src="/logo.png" alt="ReGeno"
+              className="h-14 w-auto object-contain"
+              onError={e => {
+                const el = e.currentTarget;
+                el.style.display = "none";
+                const next = el.nextElementSibling as HTMLElement;
+                if (next) next.style.display = "block";
+              }}
+            />
+            <span style={{ display: "none" }} className="text-3xl font-black tracking-tighter text-white">
+              Re<span className="text-[#B000FF]">Geno</span>
+            </span>
           </div>
           <p className="text-sm text-slate-600 dark:text-slate-400">The premier destination for battle-tested gaming hardware. Built for Indian players, by players.</p>
           <div className="flex gap-4 mt-4 text-slate-500 dark:text-slate-400">

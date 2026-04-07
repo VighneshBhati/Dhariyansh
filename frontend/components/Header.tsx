@@ -19,7 +19,20 @@ const Header: React.FC = () => {
       <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-8">
         <div className="flex items-center gap-12">
           <Link to="/" className="flex items-center">
-            <img src="/logo.png" alt="ReGeno Logo" className="h-10 md:h-12 w-auto object-contain" />
+            <img
+              src="/logo.png"
+              alt="ReGeno"
+              className="h-10 md:h-12 w-auto object-contain"
+              onError={e => {
+                const el = e.currentTarget;
+                el.style.display = "none";
+                const next = el.nextElementSibling as HTMLElement;
+                if (next) next.style.display = "block";
+              }}
+            />
+            <span style={{ display: "none" }} className="text-2xl font-black tracking-tighter text-white">
+              Re<span className="text-[#B000FF]">Geno</span>
+            </span>
           </Link>
           <nav className="hidden lg:flex items-center gap-8">
             {NAV_ITEMS.map((item) => (
